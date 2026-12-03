@@ -11,7 +11,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v2.8.0
         with:
           # Pulls all commits (needed for semantic release to correctly version)
           # See https://github.com/semantic-release/semantic-release/issues/1526
@@ -40,7 +40,7 @@ jobs:
         uses: browniebroke/read-nvmrc-action@v1
 
       - name: Use Node.js
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v2.5.2
         with:
           node-version: ${{ steps.nvmrc.outputs.node_version }}
 
@@ -60,7 +60,7 @@ jobs:
           npm run version
 
       - name: Change reaction to 🎉
-        uses: actions/github-script@v3
+        uses: actions/github-script@v3.2.0
         with:
           github-token: ${{ secrets.GH_RELEASE_TOKEN }}
           script: |
